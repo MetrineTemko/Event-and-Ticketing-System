@@ -1,3 +1,8 @@
+# Event-and-Ticketing-System
+
+## Description
+A web-based Event and Ticketing Management System for creating events, managing registrations and generating tickets.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -34,3 +39,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+## Technologies
+Frontend:
+- React.js / HTML CSS JavaScript
+
+Backend:
+- Node.js
+
+Database
+- MySQL
+
+## Setup Instructions
+1. Clone repository
+2. Install dependencies
+3. Configure database
+4. Run application
