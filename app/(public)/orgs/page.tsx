@@ -47,8 +47,8 @@ export default async function OrgsBrowsePage() {
           {orgs.map((org) => (
             <Card key={org.id} className="flex h-full flex-col">
               <CardBody className="flex flex-1 flex-col gap-3">
-                <Link href={`/orgs/${org.slug}`} className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10">
+                <Link href={`/orgs/${org.slug}`} className="group flex items-center gap-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10 ring-primary/40 transition-shadow group-hover:ring-2">
                     {org.logo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={org.logo} alt="" className="h-full w-full object-cover" />
@@ -56,7 +56,7 @@ export default async function OrgsBrowsePage() {
                       <Building2 className="h-6 w-6 text-primary" />
                     )}
                   </div>
-                  <span className="font-semibold hover:text-primary">{org.name}</span>
+                  <span className="font-semibold group-hover:text-primary">{org.name}</span>
                 </Link>
                 {org.description && (
                   <p className="line-clamp-2 text-sm text-muted">{org.description}</p>

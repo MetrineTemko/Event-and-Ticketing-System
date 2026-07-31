@@ -1,10 +1,20 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Lift the card on hover — use for clickable/linked cards. */
+  hover?: boolean;
+}
+
+export function Card({ className, hover = false, ...props }: CardProps) {
   return (
     <div
-      className={cn("rounded-xl border border-border bg-surface shadow-sm", className)}
+      className={cn(
+        "themed rounded-xl border border-border bg-surface shadow-[var(--shadow-card)]",
+        hover &&
+          "transition-transform duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]",
+        className,
+      )}
       {...props}
     />
   );

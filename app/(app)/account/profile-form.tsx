@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { updateProfileAction, type ProfileFormState } from "./actions";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ type Profile = {
   avatar: string | null;
 };
 
+type Category = { id: string; name: string };
+
 function SaveButton() {
   const { pending } = useFormStatus();
   return (
@@ -23,12 +25,27 @@ function SaveButton() {
   );
 }
 
-export function ProfileForm({ profile }: { profile: Profile }) {
+export function ProfileForm({
+  profile,
+  categories,
+  selectedInterestIds,
+  onSuccess,
+}: {
+  profile: Profile;
+  categories: Category[];
+  selectedInterestIds: string[];
+  onSuccess?: () => void;
+}) {
+  const selected = new Set(selectedInterestIds);
   const [state, action] = useActionState<ProfileFormState, FormData>(
     updateProfileAction,
     {},
   );
   const [avatar, setAvatar] = useState(profile.avatar ?? "");
+
+  useEffect(() => {
+    if (state.message) onSuccess?.();
+  }, [state.message, onSuccess]);
 
   return (
     <form action={action} className="space-y-4">
@@ -61,6 +78,28 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         <input type="hidden" name="avatar" value={avatar} />
         <ImageUpload id="avatar" label="Avatar" value={avatar} onChange={setAvatar} />
         <FieldError>{state.errors?.avatar?.[0]}</FieldError>
+      </div>
+      <div>
+        <Label>Interests</Label>
+        <p className="mb-2 text-xs text-muted">
+          Pick a few to personalize your discovery feed.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <label key={c.id} className="cursor-pointer">
+              <input
+                type="checkbox"
+                name="categoryIds"
+                value={c.id}
+                defaultChecked={selected.has(c.id)}
+                className="peer sr-only"
+              />
+              <span className="inline-block rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium transition-colors hover:border-primary/60 hover:bg-surface-muted peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+                {c.name}
+              </span>
+            </label>
+          ))}
+        </div>
       </div>
       <SaveButton />
     </form>

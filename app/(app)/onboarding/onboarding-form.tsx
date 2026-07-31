@@ -37,7 +37,7 @@ export function OnboardingForm({
               defaultChecked={selected.has(c.id)}
               className="peer sr-only"
             />
-            <span className="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+            <span className="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-primary/60 hover:bg-surface-muted peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
               {c.name}
             </span>
           </label>

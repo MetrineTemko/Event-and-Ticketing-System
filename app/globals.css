@@ -1,39 +1,139 @@
 @import "tailwindcss";
 
+/* Enable class-based dark mode (next-themes adds class="dark" to <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #f8fafc;
+  --background: #fafafa;
   --surface: #ffffff;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #6366f1;
+  --surface-muted: #f4f4f4;
+  --foreground: #1a1c1e;
+  --muted: #6b6e70;
+  --border: #e5e5e6;
+  /* Colored brand accent — links, badges, icons (used app-wide as `primary`). */
+  --primary: #b0674a;
   --primary-foreground: #ffffff;
-  --primary-hover: #4f46e5;
+  --primary-hover: #955238;
+  /* Monochrome CTA button (Luma-style), kept separate from the accent. */
+  --button: #1a1c1e;
+  --button-foreground: #ffffff;
+  --button-hover: #000000;
   --success: #16a34a;
   --danger: #dc2626;
-  --ring: #a5b4fc;
+  --ring: #b0674a;
+
+  /* Ambient hero glow (subtle in light mode). */
+  --glow: rgba(176, 103, 74, 0.10);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.1);
+  --shadow-lift: 0 10px 30px -12px rgba(15, 23, 42, 0.25);
+}
+
+/* Dark theme — overrides the tokens above; every component reads these vars,
+   so nothing else needs to change. */
+.dark {
+  /* Luma's real dark palette: cool-neutral charcoal, neutral grey surfaces,
+     monochrome near-white primary button. */
+  --background: #131517;
+  --surface: #1c1e20;
+  --surface-muted: #26282a;
+  --foreground: #f4f5f6;
+  --muted: #939597;
+  --border: #333537;
+  --primary: #d68a68;
+  --primary-foreground: #131517;
+  --primary-hover: #e2a184;
+  --button: #f4f5f6;
+  --button-foreground: #131517;
+  --button-hover: #ffffff;
+  --success: #77d86b;
+  --danger: #f87171;
+  --ring: #d68a68;
+
+  --glow: rgba(214, 138, 104, 0.12);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 12px 34px -12px rgba(0, 0, 0, 0.8);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-button: var(--button);
+  --color-button-foreground: var(--button-foreground);
+  --color-button-hover: var(--button-hover);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Smoothly cross-fade colors when the theme toggles, without animating
+   layout-affecting properties. */
+body,
+header,
+input,
+select,
+textarea,
+button,
+a,
+.themed {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Modal entrance animations. */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-overlay-in {
+  animation: overlay-in 0.15s ease-out;
+}
+.animate-panel-in {
+  animation: panel-in 0.18s ease-out;
+}
+
+/* Respect users who prefer no motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* Consistent focus ring for keyboard users (accessibility / NFR) */

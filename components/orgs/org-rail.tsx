@@ -41,8 +41,8 @@ export function OrgRail({
         {orgs.map((org) => (
           <Card key={org.id} className="w-60 shrink-0">
             <CardBody className="space-y-3">
-              <Link href={`/orgs/${org.slug}`} className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10">
+              <Link href={`/orgs/${org.slug}`} className="group flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10 ring-primary/40 transition-shadow group-hover:ring-2">
                   {org.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={org.logo} alt="" className="h-full w-full object-cover" />
@@ -51,7 +51,7 @@ export function OrgRail({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate font-semibold hover:text-primary">{org.name}</p>
+                  <p className="truncate font-semibold group-hover:text-primary">{org.name}</p>
                   <p className="inline-flex items-center gap-1 text-xs text-muted">
                     <Users className="h-3 w-3" />
                     {org.followerCount} followers

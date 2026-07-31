@@ -49,6 +49,7 @@ export function MobileNav({
                 <MobileLink href="/events/new">Create event</MobileLink>
                 <MobileLink href="/account/tickets">My tickets</MobileLink>
                 <MobileLink href="/account">{user.name ?? "Account"}</MobileLink>
+                <MobileLink href="/account/settings">Settings</MobileLink>
                 <form action={signOutAction}>
                   <button
                     type="submit"
