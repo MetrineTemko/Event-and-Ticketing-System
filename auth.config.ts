@@ -20,6 +20,7 @@ export const authConfig = {
         path === "/events/new" ||
         path === "/orgs/new" ||
         /^\/events\/[^/]+\/(manage|check-in|register|analytics)/.test(path) ||
+        /^\/events\/[^/]+\/(manage|check-in)/.test(path) ||
         /^\/orgs\/[^/]+\/manage/.test(path);
 
       if (needsAuth && !isLoggedIn) return false; // → redirect to /login

@@ -1,4 +1,10 @@
 # DUNDA — Centralized Event & Ticketing System
+# Event-and-Ticketing-System
+
+## Description
+A web-based Event and Ticketing Management System for creating events, managing registrations and generating tickets.
+
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 A web platform for discovering, registering for, and hosting **free** events, with digital
 QR tickets. Attendees browse and filter events and RSVP; hosts create and manage events and
@@ -90,3 +96,22 @@ Built in sprints. Implemented so far: authentication, onboarding & profiles, eve
 with search/filters, event creation & management, registration with QR tickets, and
 transactional email. Upcoming: co-host/admin/volunteer roles, private-event access, QR check-in,
 organizational pages, and host analytics.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+## Technologies
+Frontend:
+- React.js / HTML CSS JavaScript
+
+Backend:
+- Node.js
+
+Database
+- MySQL
+
+## Setup Instructions
+1. Clone repository
+2. Install dependencies
+3. Configure database
+4. Run application
