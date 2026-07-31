@@ -1,10 +1,4 @@
 # DUNDA — Centralized Event & Ticketing System
-# Event-and-Ticketing-System
-
-## Description
-A web-based Event and Ticketing Management System for creating events, managing registrations and generating tickets.
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 A web platform for discovering, registering for, and hosting **free** events, with digital
 QR tickets. Attendees browse and filter events and RSVP; hosts create and manage events and
@@ -21,10 +15,66 @@ check attendees in. Built as a final-year academic project.
 
 ## Getting started
 
+### Prerequisites
+
+- **Git**
+- **Node.js 20+** (LTS) and npm — Next.js 16 / React 19 require Node ≥ 20.9
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repo-url> event-and-ticketing-system
+cd event-and-ticketing-system
+```
+
+### 2. Install dependencies
+
 ```bash
 npm install
-npx prisma migrate dev   # create the SQLite database
+```
+
+### 3. Create your `.env` file
+
+The `.env` file is **not** committed to git, so you must create one in the project root.
+Without it, `prisma migrate` and the app will fail to start. Create `.env` with:
+
+```
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET="<generate-a-random-secret>"
+NEXT_PUBLIC_APP_URL="http://localhost:3210"
+EMAIL_FROM="DUNDA <noreply@dunda.dev>"
+CRON_SECRET="any-random-string"
+
+# Optional — image uploads (UploadThing). Leave uploads off if you don't have a key:
+NEXT_PUBLIC_UPLOADS_ENABLED="false"
+# UPLOADTHING_TOKEN="..."
+
+# Optional — real email. Leave SMTP_* unset in dev to use the Ethereal preview inbox.
+# SMTP_HOST=  SMTP_PORT=  SMTP_SECURE=  SMTP_USER=  SMTP_PASS=
+```
+
+Generate a value for `AUTH_SECRET` with either:
+
+```bash
+npx auth secret
+```
+
+or, cross-platform:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+### 4. Set up the database and seed demo data
+
+```bash
+npx prisma migrate dev   # create the SQLite DB, apply migrations, generate the client
 npm run db:seed          # add demo categories, users, and events
+```
+
+### 5. Run the app
+
+```bash
 npm run dev              # http://localhost:3210
 ```
 
@@ -43,6 +93,7 @@ Open **http://localhost:3210**.
 ### Useful scripts
 
 - `npm run dev` — start the dev server (port 3210)
+- `npm run build && npm start` — production build and serve
 - `npm run db:seed` — reseed demo data
 - `npm run db:studio` — open Prisma Studio to inspect the database
 - `npm run db:reset` — drop and recreate the database
@@ -96,22 +147,3 @@ Built in sprints. Implemented so far: authentication, onboarding & profiles, eve
 with search/filters, event creation & management, registration with QR tickets, and
 transactional email. Upcoming: co-host/admin/volunteer roles, private-event access, QR check-in,
 organizational pages, and host analytics.
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-
-## Technologies
-Frontend:
-- React.js / HTML CSS JavaScript
-
-Backend:
-- Node.js
-
-Database
-- MySQL
-
-## Setup Instructions
-1. Clone repository
-2. Install dependencies
-3. Configure database
-4. Run application
